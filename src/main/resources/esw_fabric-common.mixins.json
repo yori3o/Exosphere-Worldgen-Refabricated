@@ -4,7 +4,9 @@
   "package": "com.yori3o.esw_fabric.common.mixin",
   "compatibilityLevel": "${java}",
   "minVersion": "0.8",
-  "client": [],
+  "client": [
+    "TelemetryLifecycleMixin",
+    "TelemetryOptionsMixin"],
   "mixins": ["IslandFeatures", "StructureMixin"],
   "overwrites": {
     "requireAnnotations": true

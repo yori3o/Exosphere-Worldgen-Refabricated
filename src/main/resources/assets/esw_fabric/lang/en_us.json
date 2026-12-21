@@ -1,3 +1,17 @@
 {
-  "generator.exosphere.islands": "Exosphere"
+  "generator.exosphere.islands": "Exosphere",
+  "esw_fabric.telemetry.title": "Yori3o • Optional analytics",
+  "esw_fabric.telemetry.info": "Help yori3o understand how the mods are used. This profile can send yori3o.com a random installation ID, session ID, start time, Minecraft and loader versions, yori3o mods and versions, game language, session length and time in worlds. No player names or server addresses. Session details expire after 30 days, activity days after 61. Totals are retained. You can turn this off here.",
+  "esw_fabric.telemetry.confirm_info": "Stop analytics and delete session data and activity for this installation from yori3o.com? Overall anonymous totals stay. A temporary ID hash blocks delayed requests for 8 days. If offline, deletion will retry on the next launch.",
+  "esw_fabric.telemetry.on": "Analytics on",
+  "esw_fabric.telemetry.off": "Analytics off",
+  "esw_fabric.telemetry.enable": "Enable analytics",
+  "esw_fabric.telemetry.disable": "Turn off analytics",
+  "esw_fabric.telemetry.delete": "Delete my data…",
+  "esw_fabric.telemetry.confirm": "Turn off and delete",
+  "esw_fabric.telemetry.cancel": "Cancel",
+  "esw_fabric.telemetry.done": "Done",
+  "esw_fabric.telemetry.deleted": "Data deleted • Analytics off",
+  "esw_fabric.telemetry.waiting": "Waiting for deletion • Analytics off",
+  "esw_fabric.telemetry.error": "Check permissions for the config folder"
 }
