@@ -107,8 +107,10 @@ tasks {
 
         val stripRefmap = true
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
+        val islandMixins = if (terrain == "classic") "\"IslandFeatures\", \"StructureMixin\"" else ""
+        inputs.property("islandMixins", islandMixins)
         filesMatching("*.mixins.json") {
-            expand("java" to mixinJava, "features" to if (terrain == "classic") "\"IslandFeatures\", \"StructureMixin\"" else "")
+            expand("java" to mixinJava, "features" to islandMixins)
             if (stripRefmap) filter { line -> if (line.contains("\"refmap\"")) "" else line }
         }
 
