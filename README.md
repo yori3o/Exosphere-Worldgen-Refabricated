@@ -1,7 +1,7 @@
 # Exosphere Worldgen Refabricated
 
-> [!WARNING]
-> **Minecraft 1.21.1 (Fabric and NeoForge)** — The current development build is unplayable. Its release is on hold until the issue is fixed.
+> [!NOTE]
+> The 1.21.1 release is still on hold for playtesting. Use a new Exosphere world to check the terrain and decorations.
 
 Choose **Exosphere** as the world type when creating a world. For a new dedicated server world, set `level-type=exosphere:islands` in `server.properties` before the first start.
 
@@ -11,7 +11,7 @@ Back up existing saves first. Older builds replaced the vanilla Overworld noise 
 
 ## Versions
 
-The island preset is available for Fabric and NeoForge on 1.21.1 and 26.1 through 26.4. The extra decoration set and its feature filters apply on 26.1 and 26.2. Other targets use vanilla biome decoration on island terrain.
+The island preset is available for Fabric and NeoForge on 1.21.1 and 26.1 through 26.4.1. All targets include the island decorations. The feature blacklist and whitelist apply only to Exosphere decorations.
 
 ## Building
 

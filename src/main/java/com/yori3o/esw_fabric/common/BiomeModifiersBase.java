@@ -1,4 +1,3 @@
-//? if >=26.1 && <26.3 {
 package com.yori3o.esw_fabric.common;
 
 
@@ -600,4 +599,3 @@ public class BiomeModifiersBase {
     }
 
 }
-//? }

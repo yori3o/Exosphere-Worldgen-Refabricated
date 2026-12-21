@@ -1,4 +1,4 @@
-//? if neoforge && >=26.1 && <26.3 {
+//? if neoforge {
 /*package com.yori3o.esw_fabric.common;
 
 import com.mojang.serialization.MapCodec;
@@ -52,7 +52,12 @@ public record IslandModifier(HolderGetter<PlacedFeature> features) implements Bi
     @Override public MapCodec<? extends BiomeModifier> codec() { return CODEC; }
 
     @Override
-    public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
+    public void modify(
+        //? if >=26.3 {
+        net.minecraft.core.RegistryAccess registries,
+        //? }
+        Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder
+    ) {
         if (phase != Phase.ADD) return;
         var added = new HashSet<ResourceKey<PlacedFeature>>();
         for (var entry : ENTRIES) {

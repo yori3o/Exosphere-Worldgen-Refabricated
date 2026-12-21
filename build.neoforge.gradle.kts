@@ -46,10 +46,8 @@ val terrain = when {
     else -> "1.21.1"
 }
 sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/$terrain"))
-if (terrain == "classic") {
-    sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/neoforge"))
-    sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/decor"))
-}
+sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/neoforge"))
+sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/decor"))
 
 dependencies {
 
@@ -91,6 +89,8 @@ java {
 tasks {
     test { useJUnitPlatform() }
     processResources {
+        if (sc.current.parsed >= "26.3") convertIslandFeatures()
+
         fun MutableMap<String, String>.register(key: String, value: String) {
             inputs.property(key, value)
             set(key, value)
@@ -107,10 +107,8 @@ tasks {
 
         val stripRefmap = true
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
-        val islandMixins = if (terrain == "classic") "\"IslandFeatures\", \"StructureMixin\"" else ""
-        inputs.property("islandMixins", islandMixins)
         filesMatching("*.mixins.json") {
-            expand("java" to mixinJava, "features" to islandMixins)
+            expand("java" to mixinJava)
             if (stripRefmap) filter { line -> if (line.contains("\"refmap\"")) "" else line }
         }
 

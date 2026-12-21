@@ -27,6 +27,7 @@ stonecutter parameters {
     replacements {
         string(current.parsed < "26.1") {
             replace("Identifier", "ResourceLocation")
+            replace(".identifier()", ".location()")
         }
     }
 }

@@ -1,5 +1,15 @@
 {
-  "feature": "minecraft:waterlily",
+  "feature": {
+    "type": "minecraft:simple_block",
+    "config": {
+      "to_place": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "minecraft:lily_pad"
+        }
+      }
+    }
+  },
   "placement": [
     {
       "type": "minecraft:noise_based_count",

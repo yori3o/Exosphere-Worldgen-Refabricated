@@ -1,5 +1,18 @@
 {
-  "feature": "minecraft:berry_bush",
+  "feature": {
+    "type": "minecraft:simple_block",
+    "config": {
+      "to_place": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "minecraft:sweet_berry_bush",
+          "Properties": {
+            "age": "3"
+          }
+        }
+      }
+    }
+  },
   "placement": [
     {
       "type": "minecraft:noise_based_count",

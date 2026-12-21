@@ -1,4 +1,3 @@
-//? if >=26.1 && <26.3 {
 package com.yori3o.esw_fabric.common;
 
 import net.minecraft.core.registries.Registries;
@@ -17,4 +16,3 @@ public final class IslandPreset {
         return generator instanceof NoiseBasedChunkGenerator noise && noise.stable(SETTINGS);
     }
 }
-//? }

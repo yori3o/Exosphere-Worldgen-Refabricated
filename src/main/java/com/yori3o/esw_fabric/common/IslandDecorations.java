@@ -1,4 +1,4 @@
-//? if fabric && >=26.1 && <26.3 {
+//? if fabric {
 package com.yori3o.esw_fabric.common;
 
 import java.util.Comparator;

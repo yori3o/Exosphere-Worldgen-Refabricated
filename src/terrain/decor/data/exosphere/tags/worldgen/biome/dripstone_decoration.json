@@ -4,7 +4,7 @@
 		"minecraft:badlands",
 		"minecraft:desert",
 		"minecraft:deep_dark",
-		"minecraft:pale_garden",
+		{ "id": "minecraft:pale_garden", "required": false },
 		"minecraft:taiga",
         "#c:is_sparse_vegetation/overworld"
 	]
