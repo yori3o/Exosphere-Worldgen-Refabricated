@@ -1,3 +1,4 @@
+//? if >=26.1 && <26.3 {
 package com.yori3o.esw_fabric.common;
 
 
@@ -9,11 +10,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+//? if fabric {
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+//? }
 
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -27,7 +29,7 @@ import com.yori3o.esw_fabric.common.config.DynamicConfigHandler;
 public class BiomeModifiersCommon {
 
 
-    public static final Map<TagKey<Biome>, Set<ResourceKey<PlacedFeature>>> featuresToAdd = new HashMap<>();
+    public static final Map<TagKey<Biome>, Set<ResourceKey<PlacedFeature>>> featuresToAdd = new LinkedHashMap<>();
 
 
     private static void init() {
@@ -41,7 +43,7 @@ public class BiomeModifiersCommon {
                 List.of("exosphere:moss_ceiling_low", "exosphere:glow_berries", "exosphere:spore_blossom"));
 
         registerEntry("exosphere:dripstone_decoration",
-                List.of("exosphere:dripstone_ceiling", "exosphere:roots_lichen", "minecraft:pointed_dripstone"));
+                List.of("exosphere:dripstone_ceiling", "exosphere:roots_lichen"));
 
         registerEntry("exosphere:dripstone_caves_decoration",
                 List.of("exosphere:dripstone_ceiling", "exosphere:roots_lichen"));
@@ -72,7 +74,7 @@ public class BiomeModifiersCommon {
     
 	private static void registerEntry(String tagId, List<String> featureIds) {
         TagKey<Biome> tag = TagKey.create(Registries.BIOME, Identifier.parse(tagId));
-        Set<ResourceKey<PlacedFeature>> features = new HashSet<>();
+        Set<ResourceKey<PlacedFeature>> features = new LinkedHashSet<>();
         for (String fid : featureIds) {
             features.add(ResourceKey.create(Registries.PLACED_FEATURE, Identifier.parse(fid)));
         }
@@ -86,16 +88,19 @@ public class BiomeModifiersCommon {
             TagKey<Biome> biomeTag = entry.getKey();
             
             for (ResourceKey<PlacedFeature> featureKey : entry.getValue()) {
-                if (DynamicConfigHandler.server().featuresBlacklist.contains(featureKey.toString()) != DynamicConfigHandler.server().whitelistMode) {
-                    return;
+                if (DynamicConfigHandler.server().featuresBlacklist.contains(featureKey.identifier().toString()) != DynamicConfigHandler.server().whitelistMode) {
+                    continue;
                 }
 
-                BiomeModifications.addFeature(
-                    BiomeSelectors.tag(biomeTag),
-                    GenerationStep.Decoration.VEGETAL_DECORATION, 
-                    featureKey
-                );
+                //? if fabric {
+                IslandDecorations.add(BiomeSelectors.tag(biomeTag),
+                    GenerationStep.Decoration.VEGETAL_DECORATION, featureKey);
+                //? } else {
+                /*IslandModifier.add(holder -> holder.is(biomeTag),
+                    GenerationStep.Decoration.VEGETAL_DECORATION, featureKey);
+                *///? }
             }
         }
     }
 }
+//? }

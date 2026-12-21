@@ -1,4 +1,7 @@
+//? if >=26.1 && <26.3 {
 package com.yori3o.esw_fabric.common.mixin;
+
+import com.yori3o.esw_fabric.common.IslandPreset;
 
 
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -16,10 +19,12 @@ public class StructureMixin {
 
     @Inject(method = "isValidBiome", at = @At("RETURN"), cancellable = true)
     private static void preventVoidGeneration(Structure.GenerationStub stub, Structure.GenerationContext context, CallbackInfoReturnable<Boolean> cir) {
-        if (stub.position().getY() <= context.chunkGenerator().getMinY() + 5) {
+        if (IslandPreset.isIslands(context.chunkGenerator()) && stub.position().getY() <= context.chunkGenerator().getMinY() + 5) {
             cir.setReturnValue(false);
         }
-        cir.setReturnValue(cir.getReturnValue());
+
     }
 
 }
+
+//? }

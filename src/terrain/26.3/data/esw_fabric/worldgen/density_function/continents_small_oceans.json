@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "minecraft:overworld/continents",
+  "min_inclusive": -2,
+  "max_exclusive": -1.2,
+  "when_in_range": "minecraft:overworld/continents",
+  "when_out_of_range": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:max",
+      "left": "minecraft:overworld/continents",
+      "right": 0.0
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:min",
+        "left": "minecraft:overworld/continents",
+        "right": 0.0
+      },
+      "right": 0.25
+    }
+  }
+}

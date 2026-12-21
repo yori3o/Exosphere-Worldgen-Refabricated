@@ -1,14 +1,12 @@
 {
+  "refmap": "esw_fabric.refmap.json",
   "required": true,
   "package": "com.yori3o.esw_fabric.common.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "${java}",
   "minVersion": "0.8",
-  "client": [
-  ],
-  "mixins": [
-    "StructureMixin"
-  ],
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "client": [],
+  "mixins": [${features}],
+  "overwrites": {
+    "requireAnnotations": true
+  }
 }

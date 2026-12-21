@@ -1,3 +1,4 @@
+//? if fabric {
 package com.yori3o.esw_fabric.fabric;
 
 
@@ -17,4 +18,15 @@ public class ESWRFabric implements ModInitializer {
             
 	}
 
+}//? } else {
+/*package com.yori3o.esw_fabric.fabric;
+
+import com.yori3o.esw_fabric.common.ESWR;
+
+@net.neoforged.fml.common.Mod(ESWR.MOD_ID)
+public class ESWRFabric {
+    public ESWRFabric() {
+        new ESWR().init();
+    }
 }
+*///? }

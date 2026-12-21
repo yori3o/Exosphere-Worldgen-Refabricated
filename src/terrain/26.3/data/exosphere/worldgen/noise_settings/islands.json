@@ -1,0 +1,244 @@
+{
+  "debug_functions": [
+    {
+      "function": "minecraft:overworld/final_density",
+      "label": "N"
+    },
+    {
+      "function": "minecraft:overworld/temperature",
+      "label": "T"
+    },
+    {
+      "function": "minecraft:overworld/vegetation",
+      "label": "V"
+    },
+    {
+      "function": "minecraft:overworld/continents",
+      "label": "C"
+    },
+    {
+      "function": "minecraft:overworld/erosion",
+      "label": "E"
+    },
+    {
+      "function": "minecraft:overworld/depth",
+      "label": "D"
+    },
+    {
+      "function": "minecraft:overworld/ridges",
+      "label": "W"
+    },
+    {
+      "function": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:abs",
+            "input": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:abs",
+                "input": "minecraft:overworld/ridges"
+              },
+              "right": -0.6666667
+            }
+          },
+          "right": -0.33333334
+        },
+        "right": -3.0
+      },
+      "label": "PV"
+    },
+    {
+      "function": "minecraft:overworld/preliminary_surface_level",
+      "label": "PS"
+    }
+  ],
+  "default_block": "minecraft:stone",
+  "default_fluid": "minecraft:water",
+  "disable_mob_generation": false,
+  "legacy_random_source": true,
+  "material_rule": "minecraft:overworld",
+  "noise": {
+    "height": 384,
+    "min_y": -64
+  },
+  "noise_router": {
+    "chunk_surface_level": 0.0,
+    "continents": "esw_fabric:continents_small_oceans",
+    "depth": "minecraft:overworld/depth",
+    "erosion": "minecraft:overworld/erosion",
+    "final_density": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:squeeze",
+        "input": {
+          "type": "minecraft:mul",
+          "left": 0.64,
+          "right": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:max",
+              "left": -0.4,
+              "right": {
+                "type": "minecraft:interpolated",
+                "input": {
+                  "type": "minecraft:blend_density",
+                  "input": {
+                    "type": "minecraft:add",
+                    "left": -0.234375,
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:gradient",
+                        "from_coordinate": -64,
+                        "to_coordinate": -16,
+                        "from_value": 0,
+                        "to_value": 0.8,
+                        "axis": "y"
+                      },
+                      "right": {
+                        "type": "minecraft:add",
+                        "left": 0.234375,
+                        "right": {
+                          "type": "minecraft:add",
+                          "left": -23.457,
+                          "right": {
+                            "type": "minecraft:mul",
+                            "left": {
+                              "type": "minecraft:gradient",
+                              "from_coordinate": 128,
+                              "to_coordinate": 255,
+                              "from_value": 1,
+                              "to_value": 0.87,
+                              "axis": "y"
+                            },
+                            "right": {
+                              "type": "minecraft:add",
+                              "left": 23.4375,
+                              "right": "minecraft:end/base_3d_noise"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "cell_size_xz": 4,
+                "cell_size_y": 4
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:max",
+                  "left": 0.0,
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": 4.0,
+                    "right": "esw_fabric:continents_small_oceans"
+                  }
+                },
+                "right": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:gradient",
+                        "from_coordinate": 110,
+                        "to_coordinate": 150,
+                        "from_value": 0.6,
+                        "to_value": 0.0,
+                        "axis": "y"
+                      },
+                      "right": "minecraft:overworld/jaggedness"
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:gradient",
+                        "from_coordinate": 128,
+                        "to_coordinate": 280,
+                        "from_value": 1.5,
+                        "to_value": -2.5,
+                        "axis": "y"
+                      },
+                      "right": "minecraft:overworld/base_3d_noise"
+                    }
+                  },
+                  "right": 0.0
+                }
+              },
+              "right": {
+                "type": "minecraft:gradient",
+                "from_coordinate": 195,
+                "to_coordinate": 230,
+                "from_value": 0.5,
+                "to_value": 0.0,
+                "axis": "y"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:beardifier"
+      }
+    },
+    "ridges": "minecraft:overworld/ridges",
+    "temperature": "minecraft:overworld/temperature",
+    "vegetation": "minecraft:overworld/vegetation"
+  },
+  "sea_level": -64,
+  "spawn_target": [
+    {
+      "minecraft:overworld/continents": [
+        -0.11,
+        1.0
+      ],
+      "minecraft:overworld/erosion": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/ridges": [
+        -1.0,
+        -0.16
+      ],
+      "minecraft:overworld/temperature": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/vegetation": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "minecraft:overworld/continents": [
+        -0.11,
+        1.0
+      ],
+      "minecraft:overworld/erosion": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/ridges": [
+        0.16,
+        1.0
+      ],
+      "minecraft:overworld/temperature": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/vegetation": [
+        -1.0,
+        1.0
+      ]
+    }
+  ]
+}

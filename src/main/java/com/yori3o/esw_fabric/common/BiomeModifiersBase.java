@@ -1,3 +1,4 @@
+//? if >=26.1 && <26.3 {
 package com.yori3o.esw_fabric.common;
 
 
@@ -10,8 +11,9 @@ import net.minecraft.resources.Identifier;
 
 import com.yori3o.esw_fabric.common.config.DynamicConfigHandler;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+//? if fabric {
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+//? }
 
 
 /**
@@ -328,7 +330,6 @@ public class BiomeModifiersBase {
         add(Biomes.PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:flowers/basic_flowers");
         add(Biomes.PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:clustered_overworld_mushrooms");
         add(Biomes.PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:grass/basic_grass");
-        add(Biomes.PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "minecraft:patch_grass_plain");
         add(Biomes.PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:dense_rooted_azalea_trees");
         add(Biomes.PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:rooted_big_tall_birch_trees");
         add(Biomes.PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:rooted_tilted_tall_birch_trees");
@@ -462,7 +463,6 @@ public class BiomeModifiersBase {
         add(Biomes.SUNFLOWER_PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:clustered_overworld_mushrooms");
         add(Biomes.SUNFLOWER_PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:clustered_nether_mushrooms");
         add(Biomes.SUNFLOWER_PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:grass/basic_grass");
-        add(Biomes.SUNFLOWER_PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "minecraft:patch_grass_plain");
         add(Biomes.SUNFLOWER_PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:clustered_pumpkin");
         add(Biomes.SUNFLOWER_PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:dense_rooted_azalea_trees");
         add(Biomes.SUNFLOWER_PLAINS, GenerationStep.Decoration.VEGETAL_DECORATION, "exosphere:rooted_big_tall_birch_trees");
@@ -587,11 +587,17 @@ public class BiomeModifiersBase {
             return;
         }
 
-        BiomeModifications.addFeature(
+        //? if fabric {
+        IslandDecorations.add(
             BiomeSelectors.includeByKey(biome),
             step,
             ResourceKey.create(Registries.PLACED_FEATURE, Identifier.parse(featureId))
         );
+        //? } else {
+        /*IslandModifier.add(holder -> holder.is(biome), step,
+            ResourceKey.create(Registries.PLACED_FEATURE, Identifier.parse(featureId)));
+        *///? }
     }
 
 }
+//? }

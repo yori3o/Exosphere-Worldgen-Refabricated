@@ -14,8 +14,15 @@ public class ESWR {
 
         DynamicConfigHandler.loadServer();
 
+        //? if >=26.1 && <26.3 {
         BiomeModifiersBase.modify();
         BiomeModifiersCommon.modify();
+        //? if fabric {
+        IslandDecorations.register();
+        //? } else {
+        /*IslandModifier.sort();
+        *///? }
+        //? }
             
 	}
  
