@@ -1,7 +1,7 @@
 # Exosphere Worldgen Refabricated
 
 > [!WARNING]
-> **Minecraft 1.21.1 (Fabric)** — The current development build is unplayable. Its release is on hold until the issue is fixed.
+> **Minecraft 1.21.1 (Fabric and NeoForge)** — The current development build is unplayable. Its release is on hold until the issue is fixed.
 
 Choose **Exosphere** as the world type when creating a world. For a new dedicated server world, set `level-type=exosphere:islands` in `server.properties` before the first start.
 
