@@ -5,8 +5,8 @@
   "compatibilityLevel": "${java}",
   "minVersion": "0.8",
   "client": [
-    "TelemetryLifecycleMixin",
-    "TelemetryOptionsMixin"],
+    "TelemetryLifecycleMixin"
+  ],
   "mixins": ["IslandFeatures", "StructureMixin"],
   "overwrites": {
     "requireAnnotations": true

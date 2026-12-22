@@ -54,6 +54,9 @@ sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/$terrain"))
 sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/decor"))
 
 dependencies {
+    modCompileOnly("maven.modrinth:yacl:${property("deps.yacl")}")
+    modCompileOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
+
     /**
      * Fetches only the required Fabric API modules to not waste time downloading all of them for each version.
      * @see <a href="https://github.com/FabricMC/fabric">List of Fabric API modules</a>

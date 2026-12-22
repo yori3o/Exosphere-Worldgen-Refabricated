@@ -50,6 +50,8 @@ sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/neoforge"))
 sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/decor"))
 
 dependencies {
+    compileOnly("maven.modrinth:yacl:${property("deps.yacl")}")
+
 
 }
 

@@ -16,6 +16,7 @@
   "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
+    "modmenu": ["com.yori3o.esw_fabric.telemetry.ModMenuIntegration"],
     "main": [
       "com.yori3o.esw_fabric.fabric.ESWRFabric"
     ]
