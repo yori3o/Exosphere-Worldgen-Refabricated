@@ -54,7 +54,6 @@ sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/$terrain"))
 sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/decor"))
 
 dependencies {
-    modCompileOnly("maven.modrinth:yacl:${property("deps.yacl")}")
     modCompileOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
 
     /**
@@ -154,4 +153,9 @@ tasks {
         from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
     }
+}
+
+// Bundle the matching release without putting client classes on the server classpath.
+tasks.processResources {
+    from(rootProject.file("libs/yo_telemetry/${project.name}"))
 }

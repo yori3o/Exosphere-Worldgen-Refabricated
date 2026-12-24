@@ -1,15 +1,3 @@
 {
-  "generator.exosphere.islands": "Экзосфера",
-  "esw_fabric.telemetry.title": "Аналитика yori3o",
-  "esw_fabric.telemetry.client": "Клиент",
-  "esw_fabric.telemetry.toggle": "Отправлять статистику",
-  "esw_fabric.telemetry.delete": "Удалить мои данные",
-  "esw_fabric.telemetry.action": "Удалить…",
-  "esw_fabric.telemetry.waiting": "Ожидает удаления",
-  "esw_fabric.telemetry.info": "Включено по умолчанию для всех модов yori3o в этом профиле. На yori3o.com отправляются случайные ID установки и сессии, время запуска, версии игры, загрузчика и модов yori3o, язык игры, длительность сессии и время в мире. Сессии хранятся 30 дней, дни активности — 61 день. Отключение очищает очередь после сохранения.",
-  "esw_fabric.telemetry.mod": "Exosphere",
-  "esw_fabric.telemetry.confirm_info": "Отключить аналитику и удалить с yori3o.com сессии и дни активности этой установки? Общие итоги сохранятся. Хеш ID останется на 8 дней для блокировки запоздавших запросов. Без сети удаление повторится при следующем запуске.",
-  "esw_fabric.telemetry.confirm": "Отключить и удалить",
-  "esw_fabric.telemetry.cancel": "Отмена",
-  "esw_fabric.telemetry.error": "Проверь доступ к папке config"
+  "generator.exosphere.islands": "Экзосфера"
 }

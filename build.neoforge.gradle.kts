@@ -50,7 +50,6 @@ sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/neoforge"))
 sourceSets.main.get().resources.srcDir(rootProject.file("src/terrain/decor"))
 
 dependencies {
-    compileOnly("maven.modrinth:yacl:${property("deps.yacl")}")
 
 
 }
@@ -138,4 +137,10 @@ tasks {
         from(jar.flatMap { it.archiveFile }, named<Jar>("sourcesJar").flatMap { it.archiveFile })
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
     }
+}
+
+// Bundle the matching release without putting client classes on the server classpath.
+tasks.processResources {
+    from(rootProject.file("libs/yo_telemetry/${project.name}"))
+    from(rootProject.file("libs/yo_telemetry/metadata"))
 }

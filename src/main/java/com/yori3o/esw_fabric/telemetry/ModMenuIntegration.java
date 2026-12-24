@@ -7,7 +7,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 public final class ModMenuIntegration implements ModMenuApi {
     @Override public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        if (!FabricLoader.getInstance().isModLoaded("yet_another_config_lib_v3")) {
+        if (!FabricLoader.getInstance().isModLoaded("yo_telemetry")) {
             return ModMenuApi.super.getModConfigScreenFactory();
         }
         return TelemetryOptions::create;
